@@ -1,0 +1,39 @@
+name: "Post Fiat Evidence Submission"
+description: "Automatically submit PR URLs as task evidence on the Post Fiat Task Node"
+author: "parshantdeep"
+
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  pft_jwt:
+    description: "JWT token for Post Fiat Task Node authentication"
+    required: true
+  pft_wallet_mnemonic:
+    description: "XRPL wallet mnemonic (24-word recovery phrase) for signing transactions"
+    required: true
+  task_id_pattern:
+    description: "Regex pattern to extract task IDs from PR body. Must have one capture group for the UUID."
+    required: false
+    default: 'PFT-TASK:\s*([a-f0-9-]{36})'
+  tasknode_url:
+    description: "Post Fiat Task Node API base URL"
+    required: false
+    default: "https://tasknode.postfiat.org"
+  xrpl_node_url:
+    description: "XRPL WebSocket node URL for transaction signing"
+    required: false
+    default: "wss://ws.testnet.postfiat.org"
+
+outputs:
+  task_ids:
+    description: "Comma-separated list of task IDs that were processed"
+  evidence_cids:
+    description: "Comma-separated list of evidence CIDs returned by the Task Node"
+  tx_hashes:
+    description: "Comma-separated list of XRPL transaction hashes"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

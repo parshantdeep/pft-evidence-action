@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output (dist/ IS committed for GitHub Actions — but only the bundled version)
+# If using ncc, the dist/ folder contains the single-file bundle and should be committed.
+# If not using ncc, compiled .js files are in dist/ and should be committed.
+# Uncomment the next line if you do NOT want to commit dist/:
+# dist/
+
+# TypeScript incremental compilation
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+coverage/

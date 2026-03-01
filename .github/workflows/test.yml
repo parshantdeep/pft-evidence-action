@@ -1,0 +1,32 @@
+name: Submit PFT Evidence on PR Merge
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  submit-evidence:
+    # Only run when the PR was actually merged (not just closed)
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    name: Submit PR as Post Fiat Evidence
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Submit evidence to Post Fiat Task Node
+        uses: parshantdeep/pft-evidence-action@v1
+        id: pft
+        with:
+          pft_jwt: ${{ secrets.PFT_JWT }}
+          pft_wallet_mnemonic: ${{ secrets.PFT_WALLET_MNEMONIC }}
+          # Optional: custom regex pattern (default matches PFT-TASK: <uuid>)
+          # task_id_pattern: 'PFT-TASK:\s*([a-f0-9-]{36})'
+
+      - name: Print results
+        if: steps.pft.outputs.task_ids != ''
+        run: |
+          echo "Task IDs: ${{ steps.pft.outputs.task_ids }}"
+          echo "Evidence CIDs: ${{ steps.pft.outputs.evidence_cids }}"
+          echo "TX Hashes: ${{ steps.pft.outputs.tx_hashes }}"

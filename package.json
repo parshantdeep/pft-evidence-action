@@ -1,0 +1,32 @@
+{
+  "name": "pft-evidence-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to automatically submit PR URLs as task evidence on the Post Fiat Task Node",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "bundle": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
+    "prebundle": "tsc --noEmit",
+    "all": "npm run build && npm run bundle"
+  },
+  "keywords": [
+    "github-action",
+    "post-fiat",
+    "task-node",
+    "xrpl",
+    "evidence",
+    "ci-cd"
+  ],
+  "author": "parshantdeep",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0",
+    "xrpl": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@vercel/ncc": "^0.38.3",
+    "typescript": "^5.3.3"
+  }
+}
